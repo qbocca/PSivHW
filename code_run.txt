@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH --job-name=q1Rjob
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --nodes=1                     # Number of node
+#SBATCH --cpus-per-task=12 # Number of CPU cores per task
+#SBATCH --time=2:00:00
+#SBATCH --mem=20G
+
+#SBATCH --output=highmemtest.%j.out   # Standard output log
+#SBATCH --error=highmemtest.%j.err    # Standard error log
+
+
+#SBATCH --mail-type=END,FAIL,BEGIN          # Mail events (NONE, BEGIN, END, FAIL, ALL)
+#SBATCH --mail-user=qab41291@uga.edu  # Where to send mail (change username@uga.edu to your email address)
+
+cd $SLURM_SUBMIT_DIR
+
+module load R/4.3.1-foss-2022a
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+Rscript q1.r > output.txt 2>&1
+
